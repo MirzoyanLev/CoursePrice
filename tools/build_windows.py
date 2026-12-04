@@ -51,7 +51,8 @@ def main():
         for path in sorted(folder.rglob("*")):
             if path.is_file():
                 package.write(path,Path(folder.name)/path.relative_to(folder))
-    print("Готово:",archive)
+    # Вывод совместим с кодировкой консоли Windows и журналом CI.
+    print("Archive created: dist/CoursePrice_Portable.zip")
 
 
 if __name__=="__main__":
