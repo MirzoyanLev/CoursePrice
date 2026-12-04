@@ -1,0 +1,15 @@
+.venv/
+.venv314/
+initial_credentials.json
+initial_credentials.tmp
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+.idea/
+.vscode/
+

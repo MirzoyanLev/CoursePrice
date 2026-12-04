@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ttf binary
+*.joblib binary
+*.sqlite3 binary
+*.docx binary
+*.xlsx binary
+data/raw/** -text
