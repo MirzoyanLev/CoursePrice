@@ -1,0 +1,38 @@
+name: Windows portable build
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+permissions:
+  contents: read
+concurrency:
+  group: windows-portable-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: x64
+          cache: pip
+      - name: Install runtime and build dependencies
+        run: python -m pip install --only-binary=:all: -r requirements-dev.txt -c constraints-windows314.txt
+      - name: Test, build and run portable EXE
+        run: python tools/build_windows.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CoursePrice_Portable
+          path: dist/CoursePrice_Portable.zip
+          if-no-files-found: error
+          retention-days: 30
+
