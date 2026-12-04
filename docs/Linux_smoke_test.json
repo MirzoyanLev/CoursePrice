@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "pages": [
+    "dashboard",
+    "catalog",
+    "schools",
+    "import",
+    "history",
+    "compare",
+    "training",
+    "predict",
+    "evaluation",
+    "reports",
+    "profile",
+    "admin",
+    "settings",
+    "help"
+  ],
+  "dialogs": 5,
+  "catalog": 887,
+  "model_prediction": 94645.88322295697,
+  "export_formats": [
+    "docx",
+    "xlsx",
+    "csv"
+  ]
+}

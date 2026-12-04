@@ -1,0 +1,131 @@
+{
+  "logical_lines_total": 2815,
+  "logical_lines_by_file": {
+    "courseprice/__init__.py": 0,
+    "courseprice/api.py": 43,
+    "courseprice/config.py": 37,
+    "courseprice/db.py": 82,
+    "courseprice/ingest.py": 115,
+    "courseprice/ml.py": 182,
+    "courseprice/reports.py": 94,
+    "courseprice/server.py": 394,
+    "courseprice/ui/__init__.py": 0,
+    "courseprice/ui/analytics.py": 510,
+    "courseprice/ui/catalog.py": 368,
+    "courseprice/ui/common.py": 260,
+    "courseprice/ui/management.py": 328,
+    "courseprice/ui/theme.py": 57,
+    "courseprice/ui/window.py": 249,
+    "main.py": 96
+  },
+  "database": {
+    "active_courses": 887,
+    "all_courses": 959,
+    "full_prices": 850,
+    "schools": 24,
+    "categories": 47,
+    "observations": 18120,
+    "date_range": {
+      "first": "2026-11-10",
+      "last": "2026-12-03"
+    },
+    "tables": [
+      {
+        "name": "audit_log"
+      },
+      {
+        "name": "categories"
+      },
+      {
+        "name": "courses"
+      },
+      {
+        "name": "import_batches"
+      },
+      {
+        "name": "model_runs"
+      },
+      {
+        "name": "model_scores"
+      },
+      {
+        "name": "predictions"
+      },
+      {
+        "name": "price_observations"
+      },
+      {
+        "name": "report_log"
+      },
+      {
+        "name": "roles"
+      },
+      {
+        "name": "saved_comparisons"
+      },
+      {
+        "name": "schools"
+      },
+      {
+        "name": "sessions"
+      },
+      {
+        "name": "settings"
+      },
+      {
+        "name": "sources"
+      },
+      {
+        "name": "time_forecasts"
+      },
+      {
+        "name": "users"
+      }
+    ]
+  },
+  "model_run": {
+    "id": 1,
+    "created_at": "2026-12-04T15:09:56+00:00",
+    "user_id": null,
+    "sample_count": 850,
+    "train_count": 680,
+    "test_count": 170,
+    "seed": 42,
+    "best_name": "Градиентный бустинг",
+    "dataset_hash": "c9d7ed0de214b4a88ab1b650bbe16c1c46cbc1425b34d3aa5fb727b27411703c"
+  },
+  "scores": [
+    {
+      "name": "Градиентный бустинг",
+      "cv_mae": 36435.233299960346,
+      "mae": 44812.42672283248,
+      "rmse": 117195.7571289245,
+      "r2": 0.547319605158664,
+      "artifact": "model_1_4.joblib"
+    },
+    {
+      "name": "Случайный лес",
+      "cv_mae": 37496.717691449434,
+      "mae": 45218.86195501443,
+      "rmse": 115906.33277461908,
+      "r2": 0.5572258702134296,
+      "artifact": "model_1_3.joblib"
+    },
+    {
+      "name": "Линейная регрессия",
+      "cv_mae": 40340.96274661659,
+      "mae": 50122.9139693242,
+      "rmse": 116738.75270962503,
+      "r2": 0.5508431727024005,
+      "artifact": "model_1_2.joblib"
+    },
+    {
+      "name": "Медиана",
+      "cv_mae": 92450.81121663663,
+      "mae": 110261.30588342242,
+      "rmse": 185233.07573492534,
+      "r2": -0.13084995235063102,
+      "artifact": "model_1_1.joblib"
+    }
+  ]
+}
