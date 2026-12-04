@@ -26,7 +26,8 @@ jobs:
           architecture: x64
           cache: pip
       - name: Install runtime and build dependencies
-        run: python -m pip install --only-binary=:all: -r requirements-dev.txt -c constraints-windows314.txt
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-dev.txt -c constraints-windows314.txt
       - name: Test, build and run portable EXE
         run: python tools/build_windows.py
       - uses: actions/upload-artifact@v4
