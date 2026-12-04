@@ -1,0 +1,39 @@
+{
+  "source": "https://kurs-radar.pro/",
+  "repository": "https://github.com/pavlshe/kurs-radar.pro",
+  "commit": "cc29a4ec66956defd6fa085742a7769280761ea8",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "files": [
+    {
+      "file": "courses.csv",
+      "url": "https://raw.githubusercontent.com/pavlshe/kurs-radar.pro/cc29a4ec66956defd6fa085742a7769280761ea8/data/courses.csv",
+      "sha256": "a5ac87b97a0fb936d44a5f5d17f0bf4a25a3c2b056a7d2a9bb6439f176f8d4de",
+      "bytes": 331346
+    },
+    {
+      "file": "prices_daily.csv",
+      "url": "https://raw.githubusercontent.com/pavlshe/kurs-radar.pro/cc29a4ec66956defd6fa085742a7769280761ea8/data/history/prices_daily.csv",
+      "sha256": "f79912620314313f2b569894f9d9ddb6238c79d37b0007ad80863781c4928b54",
+      "bytes": 3959403
+    },
+    {
+      "file": "schools.csv",
+      "url": "https://raw.githubusercontent.com/pavlshe/kurs-radar.pro/cc29a4ec66956defd6fa085742a7769280761ea8/data/schools.csv",
+      "sha256": "3d8e0edbc524929bb2dbc76215b94ee8261bf49eec2c1af1a1b37a4808fb15d1",
+      "bytes": 784
+    },
+    {
+      "file": "directions.csv",
+      "url": "https://raw.githubusercontent.com/pavlshe/kurs-radar.pro/cc29a4ec66956defd6fa085742a7769280761ea8/data/directions.csv",
+      "sha256": "1291b141f2caf5cc0477afcd39772ed2e22742b581f7442187dc3aa09ff2754f",
+      "bytes": 4984
+    },
+    {
+      "file": "SOURCE_README.md",
+      "url": "https://raw.githubusercontent.com/pavlshe/kurs-radar.pro/cc29a4ec66956defd6fa085742a7769280761ea8/README.md",
+      "sha256": "d25800e62ca41c87a2a2801d8e58446adeac34e498002314fafc5132c17922f8",
+      "bytes": 11921
+    }
+  ]
+}
