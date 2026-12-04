@@ -71,7 +71,9 @@ CoursePrice помогает сравнивать образовательные
 
 ## Автономная версия Windows
 
-В [GitHub Actions](https://github.com/MirzoyanLev/CoursePrice/actions/workflows/windows.yml) предусмотрена сборка на Windows x64 с автоматическим тестированием и дымовой проверкой самого EXE. После успешного прогона скачайте артефакт **CoursePrice_Portable**; он содержит `CoursePrice_Portable.zip`.
+**[Скачать CoursePrice_Portable](https://github.com/MirzoyanLev/CoursePrice/actions/runs/47430834524/artifacts/15891588488)** — готовая сборка для Windows x64 (122 МБ). Для скачивания артефакта Actions требуется вход в GitHub; внутри находятся `CoursePrice_Portable.zip`, а после его распаковки — папка CoursePrice с приложением.
+
+[Проверочная сборка](https://github.com/MirzoyanLev/CoursePrice/actions/runs/47430834524) успешно выполнена на Windows Server 2022 с CPython 3.14.10: 32 из 32 тестов пройдены, запуск EXE подтвержден без Python в PATH. Артефакт хранится 30 дней; последующие версии доступны в [GitHub Actions](https://github.com/MirzoyanLev/CoursePrice/actions/workflows/windows.yml).
 
 Для локальной сборки выполните `BUILD_WINDOWS.bat`. Результат появится в `dist/CoursePrice_Portable.zip`. После распаковки автономной версии достаточно открыть `CoursePrice.exe`: устанавливать Python и библиотеки на целевой ПК не нужно.
 
