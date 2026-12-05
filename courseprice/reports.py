@@ -27,6 +27,8 @@ def doc_value(value):
 
 def export_table(path, title, columns, rows, note=""):
     path = Path(path)
+    columns = list(columns)
+    rows = list(rows)
     if not columns:
         raise ValueError("Отчет должен содержать хотя бы один столбец.")
     if any(len(row) != len(columns) for row in rows):
@@ -80,6 +82,8 @@ def export_docx(path, title, columns, rows, note):
     section.bottom_margin = Cm(1.7)
     section.left_margin = Cm(1.8)
     section.right_margin = Cm(1.8)
+    section.page_width = Cm(21)
+    section.page_height = Cm(29.7)
     if len(columns) >= 5:
         section.page_width = Cm(29.7)
         section.page_height = Cm(21)
@@ -95,6 +99,8 @@ def export_docx(path, title, columns, rows, note):
     document.add_paragraph(f"Количество записей: {len(rows)}.")
     table = document.add_table(rows=1, cols=len(columns))
     table.style = "Table Grid"
+    from docx.oxml import OxmlElement
+    table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
     for cell, label in zip(table.rows[0].cells, columns):
         cell.text = label
         for run in cell.paragraphs[0].runs:
