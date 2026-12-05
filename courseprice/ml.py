@@ -241,20 +241,25 @@ def _extrapolate(method, days, values, targets):
 
 
 def temporal_forecast(db, user_id, course_id, horizon):
-    horizon = int(horizon)
+    if isinstance(horizon, bool):
+        raise ValueError("Горизонт должен быть целым числом дней.")
+    value = float(horizon)
+    if not np.isfinite(value) or not value.is_integer():
+        raise ValueError("Горизонт должен быть целым числом дней.")
+    horizon = int(value)
     if not 1 <= horizon <= 14:
         raise ValueError("Допустимый горизонт: 1–14 дней.")
     dates, days, values = _history_values(db, course_id)
     methods = ["Последняя цена", "Медиана 7 наблюдений", "Линейный тренд"]
     evaluations = {}
+    windows = [(i, np.where((days-days[i-1]>0)&(days-days[i-1]<=horizon))[0])
+               for i in range(5, len(days))]
+    windows = [(i, indexes) for i, indexes in windows if len(indexes)]
     # Пошаговая проверка без доступа к будущему: в каждом срезе используются
     # только наблюдения до контрольной даты.
     for method in methods:
         errors = []
-        for i in range(5, len(days)):
-            indexes = np.where((days-days[i-1]>0)&(days-days[i-1]<=horizon))[0]
-            if not len(indexes):
-                continue
+        for i, indexes in windows:
             forecast = _extrapolate(method, days[:i], values[:i], days[indexes])
             errors.extend(np.abs(values[indexes]-forecast))
         if not errors:
@@ -269,7 +274,7 @@ def temporal_forecast(db, user_id, course_id, horizon):
         "method": best, "history_count": len(values),
         "unique_prices": len(set(values.tolist())),
         "last_date": dates[-1].isoformat(), "last_price": float(values[-1]),
-        "validation_points": len(days)-5, "backtest": evaluations,
+        "validation_points": len(windows), "backtest": evaluations,
         "points": [{"date": (dates[-1]+timedelta(days=i)).isoformat(),
                     "estimate": float(p), "lower": float(max(0, p-radius)),
                     "upper": float(p+radius)} for i, p in enumerate(estimates, 1)],
