@@ -69,6 +69,7 @@ def icon(name, color=None, size=20):
 
 def apply_theme(app, mode):
     global CURRENT
+    mode = "dark" if mode == "dark" else "light"
     CURRENT = DARK if mode == "dark" else LIGHT
     p = CURRENT
     arrow_down=(RESOURCE_DIR/"icons"/f"chevron-down-{mode}.svg").as_posix()
