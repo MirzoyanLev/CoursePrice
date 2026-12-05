@@ -75,16 +75,18 @@ def selected(control):
 
 def set_combo(control, items, first=None, previous=None):
     prior = selected(control) if previous is None else previous
-    control.blockSignals(True)
-    control.clear()
-    if first is not None:
-        control.addItem(first, "")
-    for item in items:
-        control.addItem(str(item[0]), item[1]) if isinstance(item, tuple) else control.addItem(str(item), str(item))
-    index = control.findData(prior)
-    if index >= 0:
-        control.setCurrentIndex(index)
-    control.blockSignals(False)
+    was_blocked = control.blockSignals(True)
+    try:
+        control.clear()
+        if first is not None:
+            control.addItem(first, "")
+        for item in items:
+            control.addItem(str(item[0]), item[1]) if isinstance(item, tuple) else control.addItem(str(item), str(item))
+        index = control.findData(prior)
+        if index >= 0:
+            control.setCurrentIndex(index)
+    finally:
+        control.blockSignals(was_blocked)
 
 
 def form_row(layout, name, widget):
@@ -124,7 +126,7 @@ class TableModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.DisplayRole:
             return formatter(value) if formatter else ("—" if value is None else str(value))
         if role == Qt.ItemDataRole.ToolTipRole:
-            return formatter(value) if formatter else str(value or "")
+            return formatter(value) if formatter else ("" if value is None else str(value))
         if role == Qt.ItemDataRole.TextAlignmentRole and isinstance(value, (int, float)):
             return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         if role == Qt.ItemDataRole.ForegroundRole and key == "change" and value is not None:
@@ -133,7 +135,9 @@ class TableModel(QAbstractTableModel):
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         if role == Qt.ItemDataRole.DisplayRole:
-            return self.columns[section][1] if orientation == Qt.Orientation.Horizontal else section+1
+            size = len(self.columns) if orientation == Qt.Orientation.Horizontal else len(self.rows)
+            if 0 <= section < size:
+                return self.columns[section][1] if orientation == Qt.Orientation.Horizontal else section+1
         return None
 
     def replace(self, rows):
@@ -142,6 +146,8 @@ class TableModel(QAbstractTableModel):
         self.endResetModel()
 
     def sort(self, column, order=Qt.SortOrder.AscendingOrder):
+        if not 0 <= column < len(self.columns):
+            return
         key = self.columns[column][0]
         self.layoutAboutToBeChanged.emit()
         present = [r for r in self.rows if r.get(key) is not None]
