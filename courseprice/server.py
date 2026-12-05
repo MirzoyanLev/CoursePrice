@@ -307,6 +307,8 @@ def create_app(database_path, model_directory):
     @app.delete("/courses/<int:course_id>")
     @auth(*EDITORS)
     def archive(course_id):
+        if not db.row("SELECT id FROM courses WHERE id=?", (course_id,)):
+            raise APIError("Курс не найден.", 404)
         db.execute("UPDATE courses SET active=0 WHERE id=?", (course_id,))
         db.audit(g.user["id"], "Архив", f"Курс {course_id}")
         return {"ok": True}
@@ -413,6 +415,9 @@ def create_app(database_path, model_directory):
         title = str(data.get("title","")).strip()
         if not title or not 2 <= len(ids) <= 6:
             raise APIError("Укажите название и от 2 до 6 курсов.")
+        placeholders = ','.join('?' for _ in ids)
+        if db.row(f"SELECT COUNT(*) AS n FROM courses WHERE id IN ({placeholders})", ids)["n"] != len(ids):
+            raise APIError("Один из выбранных курсов не найден.")
         db.execute("INSERT INTO saved_comparisons(user_id,created_at,title,course_ids) VALUES (?,?,?,?)",
                    (g.user["id"],now(),title[:100],json.dumps(ids)))
         return {"ok": True}
