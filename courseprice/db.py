@@ -178,6 +178,9 @@ class Database:
                      (user_id, now(), action, str(detail)[:2000]))
 
     def backup(self, destination):
+        destination = Path(destination)
+        if destination.resolve() == self.path.resolve():
+            raise ValueError("Резервная копия должна иметь отдельный путь.")
         with self.connect() as source, sqlite3.connect(destination) as target:
             source.backup(target)
 
