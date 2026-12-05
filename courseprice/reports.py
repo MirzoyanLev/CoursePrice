@@ -27,6 +27,10 @@ def doc_value(value):
 
 def export_table(path, title, columns, rows, note=""):
     path = Path(path)
+    if not columns:
+        raise ValueError("Отчет должен содержать хотя бы один столбец.")
+    if any(len(row) != len(columns) for row in rows):
+        raise ValueError("Количество значений строки не соответствует столбцам отчета.")
     if path.suffix.lower() == ".xlsx":
         export_xlsx(path, title, columns, rows, note)
     elif path.suffix.lower() == ".docx":
