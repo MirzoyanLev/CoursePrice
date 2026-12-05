@@ -2,6 +2,8 @@
 from datetime import datetime
 from pathlib import Path
 import csv
+import os
+import tempfile
 
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
@@ -33,14 +35,24 @@ def export_table(path, title, columns, rows, note=""):
         raise ValueError("Отчет должен содержать хотя бы один столбец.")
     if any(len(row) != len(columns) for row in rows):
         raise ValueError("Количество значений строки не соответствует столбцам отчета.")
-    if path.suffix.lower() == ".xlsx":
-        export_xlsx(path, title, columns, rows, note)
-    elif path.suffix.lower() == ".docx":
-        export_docx(path, title, columns, rows, note)
-    elif path.suffix.lower() == ".csv":
-        export_csv(path, columns, rows)
-    else:
+    suffix = path.suffix.lower()
+    if suffix not in (".xlsx", ".docx", ".csv"):
         raise ValueError("Поддерживаются форматы DOCX, XLSX и CSV.")
+    # Готовим документ рядом с целевым файлом; прежний отчет остается
+    # нетронутым, если запись или формирование завершились ошибкой.
+    fd, name = tempfile.mkstemp(prefix=".courseprice-", suffix=suffix, dir=path.parent)
+    os.close(fd)
+    temporary = Path(name)
+    try:
+        if suffix == ".xlsx":
+            export_xlsx(temporary, title, columns, rows, note)
+        elif suffix == ".docx":
+            export_docx(temporary, title, columns, rows, note)
+        else:
+            export_csv(temporary, columns, rows)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def export_xlsx(path, title, columns, rows, note):
