@@ -106,9 +106,13 @@ def parse_csv(content, kind):
     required = CATALOG_FIELDS if kind == "catalog" else HISTORY_FIELDS
     if not reader.fieldnames or not set(required).issubset(reader.fieldnames):
         raise ValueError("Неверные заголовки. Обязательные: " + ", ".join(required))
+    if len(reader.fieldnames) != len(set(reader.fieldnames)):
+        raise ValueError("В CSV повторяются названия столбцов.")
     valid, errors = [], []
     for line, row in enumerate(reader, 2):
         try:
+            if None in row or any(row[key] is None for key in required):
+                raise ValueError("Количество полей строки не соответствует заголовку.")
             valid.append(validate(row, kind))
         except (ValueError, TypeError) as exc:
             errors.append({"line": line, "error": str(exc)})
