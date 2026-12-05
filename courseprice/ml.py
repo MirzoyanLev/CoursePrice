@@ -201,6 +201,8 @@ def predict(db, directory, user_id, values, model_name=None, run_id=None):
     if not artifact.is_file():
         raise ValueError("Файл модели отсутствует. Повторите обучение.")
     bundle = joblib.load(artifact)
+    if bundle.get("dataset_hash") != run["dataset_hash"] or bundle.get("features") != FEATURES:
+        raise ValueError("Файл модели не соответствует выбранному набору обучения.")
     estimate = max(0.0, float(bundle["model"].predict(pd.DataFrame([features]))[0]))
     radius = bundle["radius"]
     lower, upper = max(0.0, estimate-radius), estimate+radius
