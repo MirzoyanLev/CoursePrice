@@ -13,7 +13,7 @@ from flask import Flask, g, jsonify, request
 from waitress import create_server
 
 from .db import Database, now, password_digest, token_digest, lookup, source_id
-from .ingest import parse_csv, apply_rows, validate, upsert_catalog, valid_page
+from .ingest import parse_csv, apply_rows, validate, upsert_catalog, valid_page, numeric
 from .ml import model_info, predict, temporal_forecast, train_models
 
 ADMIN = ("admin",)
@@ -71,10 +71,17 @@ def catalog_filter(params):
         # кириллице. LOWER заменяется зарегистрированной в запросе функцией.
         clauses.append("(instr(casefold(title),?)>0 OR instr(casefold(school),?)>0)")
         values.extend([query.casefold(), query.casefold()])
+    limits = {}
     for option, operator in (("min_price", ">="), ("max_price", "<=")):
         if params.get(option) not in (None, ""):
+            amount = numeric(params[option])
+            if amount is None:
+                raise ValueError("Введите числовую границу цены.")
             clauses.append(f"total{operator}?")
-            values.append(float(params[option]))
+            values.append(amount)
+            limits[option] = amount
+    if limits.get("min_price", 0) > limits.get("max_price", float("inf")):
+        raise ValueError("Минимальная цена не может превышать максимальную.")
     return " AND ".join(clauses), values
 
 
@@ -89,6 +96,8 @@ def query_catalog(db, params, all_rows=False):
     with db.connect() as conn:
         conn.create_function("casefold", 1, lambda x: (x or "").casefold(), deterministic=True)
         count = conn.execute(f"SELECT COUNT(*) FROM course_view WHERE {where}", args).fetchone()[0]
+        if not all_rows and (page - 1) * size >= count:
+            return {"rows": [], "total": count, "page": page, "size": size}
         sql = f"SELECT * FROM course_view WHERE {where} ORDER BY ({order} IS NULL),{order} {direction},id"
         if not all_rows:
             sql += " LIMIT ? OFFSET ?"
@@ -103,7 +112,7 @@ def grouped_market(rows, field):
         key = row[field]
         item = groups.setdefault(key, {"name": key, "count": 0, "values": []})
         item["count"] += 1
-        if row["total"] is not None:
+        if row["total"] is not None and row["total"] > 0:
             item["values"].append(row["total"])
     result = []
     for item in groups.values():
