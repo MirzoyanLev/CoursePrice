@@ -25,7 +25,8 @@ class Client:
             except ValueError:
                 raise ClientError(f"Сервер вернул ответ {result.status_code}.") from None
             if not result.ok:
-                raise ClientError(data.get("error", f"Ошибка {result.status_code}"))
+                message = data.get("error") if isinstance(data, dict) else None
+                raise ClientError(message or f"Ошибка {result.status_code}")
             return data
         except requests.RequestException as exc:
             raise ClientError(f"Не удалось связаться с локальным сервером: {exc}") from exc
