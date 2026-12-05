@@ -22,7 +22,7 @@ def text(value, max_length=1000):
 def numeric(value):
     if value is None or value == "":
         return None
-    value = str(value).strip().replace("\u00a0", "").replace(" ", "").replace(",", ".")
+    value = re.sub(r"\s+", "", str(value)).replace(",", ".")
     if value in ("", "—", "-"):
         return None
     result = float(value)
